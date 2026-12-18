@@ -1,0 +1,19 @@
+CHANGES FOR EDITOR
+1. Enhance the overall look and feel of the video so it pops and feels more premium. [Sat 15:00, Sat 15:01]
+   ↳ Client did not specify what elements to change to make it pop or feel more premium; editor must decide whether to adjust colour grading, contrast, typography, graphics, music, or pacing.
+2. Rework the first 3 seconds of the video to make the opening hook more engaging so viewers do not scroll past. [Sat 15:05]
+   ↳ Client did not specify what change they want in the first 3 seconds; editor must decide how to strengthen the hook (e.g., tighter cut, stronger opening shot, motion graphics, or sound design).
+
+FLAGS
+⚠ M1 gives general approval ('overall theek hai') alongside a change request, and M2 and M3 add further changes after that approval. Assumed the client approves the overall concept/structure and wants the opening 3 seconds and visual polish upgraded rather than a full redo. Check with the client if they have any specific references for 'popping' and 'more premium' so the editor's revisions hit the mark. [Sat 15:00, Sat 15:01, Sat 15:05]
+
+REPLY TO CLIENT
+Got it! Hum first 3 seconds ka hook strong kar denge taaki log scroll na karein, aur overall video ko zyada sharp aur premium look denge taaki woh ache se pop kare. Is par kaam shuru kar rahe hain!
+
+HOW EACH MESSAGE WAS READ
+M1 [Sat 15:00] Overall it is okay, but it does not stand out enough.
+M2 [Sat 15:01] Make the video feel more premium.
+M3 [Sat 15:05] The first 3 seconds are boring and viewers will scroll past.
+
+CHECKS
+✓ every message read, all citations valid

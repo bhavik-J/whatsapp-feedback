@@ -1,0 +1,23 @@
+CHANGES FOR EDITOR
+1. Make the logo bigger. [Mon 10:02]
+   ↳ Client did not specify how much bigger; decide an appropriate size increase.
+2. Update the offer date in the caption from 12th to 15th. [Mon 14:31]
+3. Change the end card colour to brand green. [Tue 09:10]
+   ↳ Confirm the exact brand green shade or hex code from the client's brand guidelines.
+
+FLAGS
+⚠ Client initially said the music was too loud (M2) and later reversed it to keep the music as is (M3). Assumed no audio changes are needed; check if any volume tweak is still desired. [Mon 10:03, Mon 14:30]
+⚠ M5 gives approval while also requesting an end card colour change, and says 'just change' without mentioning the earlier requests (M1 logo size, M4 caption date). Assumed M1 and M4 are still required alongside M5; check with the client if they meant to drop earlier edits or if those were already expected. [Mon 10:02, Mon 14:31, Tue 09:10]
+
+REPLY TO CLIENT
+Thanks for the feedback! Confirming the final changes: we will make the logo a bit bigger, update the offer date in the caption from 12th to 15th, and change the end card colour to brand green. Music will stay as is. Will update the video and share it with you soon.
+
+HOW EACH MESSAGE WAS READ
+M1 [Mon 10:02] Make the logo a little bigger.
+M2 [Mon 10:03] And the music is too loud.
+M3 [Mon 14:30] Actually the music is fine, keep it as is.
+M4 [Mon 14:31] The offer date in the caption is wrong; it is 15th, not 12th.
+M5 [Tue 09:10] Approved; just change the end card colour to brand green.
+
+CHECKS
+✓ every message read, all citations valid

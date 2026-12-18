@@ -1,0 +1,15 @@
+CHANGES FOR EDITOR
+1. Replace the black logo with the white logo. [Tue 17:30]
+
+FLAGS
+⚠ Client approved the video in M1 and then requested changing the black logo to the white logo later in M2. Assumed the video is not final until this change is made; check if the client needs to re-approve after the swap or if publishing is paused. [Tue 10:00, Tue 17:30]
+
+REPLY TO CLIENT
+Sure, black logo ki jagah white logo use kar denge, baaki sab same rahega!
+
+HOW EACH MESSAGE WAS READ
+M1 [Tue 10:00] Looks great, approved.
+M2 [Tue 17:30] Sorry, one small thing: use the white logo instead of the black logo.
+
+CHECKS
+✓ every message read, all citations valid

@@ -1,0 +1,18 @@
+CHANGES FOR EDITOR
+1. Lower the music volume only during the voiceover segments, keeping the overall music level and outro song unchanged. [Thu 10:00, Thu 12:30, Thu 12:31]
+   ↳ Client did not specify by how many dB to lower the music; duck it enough for clear voiceover audibility, and check that the outro song is left untouched.
+
+FLAGS
+⚠ M2 narrows M1 from lowering all music to lowering it only during the voiceover, and combines partial approval with a change. Assumed overall music and the outro song (M3) stay as is; confirm with the editor whether any voiceover overlaps the outro. [Thu 10:00, Thu 12:30]
+⚠ [rule] Change requested in or after the approval in M2. Confirm the approval still stands; the video isn't final until this is done. [Thu 12:30, Thu 12:31]
+
+REPLY TO CLIENT
+Got it! Overall music aur outro song ko bilkul touch nahi karenge, bas jahan voiceover chal raha hai wahan music thoda low kar denge.
+
+HOW EACH MESSAGE WAS READ
+M1 [Thu 10:00] The music is too loud, please lower it.
+M2 [Thu 12:30] The music is fine overall, just lower it where the voiceover is speaking.
+M3 [Thu 12:31] The outro song is perfect, do not change it.
+
+CHECKS
+✓ every message read, all citations valid

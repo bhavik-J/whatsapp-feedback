@@ -1,0 +1,19 @@
+CHANGES FOR EDITOR
+1. Remove the website link from the end card. [Wed 11:00, Wed 16:45]
+2. Make the subtitles bigger for better readability on a phone. [Wed 16:46]
+   ↳ Client did not specify an exact font size or percentage increase; check on mobile screen to ensure comfortable readability.
+
+FLAGS
+⚠ Client reversed their decision on the end card website link twice: asked to remove it in M1, asked to keep it for the sales team in M2, and finally decided to remove it in M3 as 'final'. Assumed M3 stands and scheduled removal of the website link; check if any alignment with their sales team is still needed. [Wed 11:00, Wed 11:20, Wed 16:45]
+
+REPLY TO CLIENT
+Got it! End card se website link hata denge aur subtitles ko thoda bada kar denge taaki phone pe easily padha ja sake.
+
+HOW EACH MESSAGE WAS READ
+M1 [Wed 11:00] Remove the website link from the end card.
+M2 [Wed 11:20] Actually keep the website link, as the sales team wants it.
+M3 [Wed 16:45] No, remove the website link; this is final because it is too cluttered.
+M4 [Wed 16:46] Also make the subtitles a bit bigger, as they are hard to read on a phone.
+
+CHECKS
+✓ every message read, all citations valid

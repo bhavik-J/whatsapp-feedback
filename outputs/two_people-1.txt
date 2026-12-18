@@ -1,0 +1,17 @@
+CHANGES FOR EDITOR
+1. Move the logo to the top right. [Fri 09:42]
+
+FLAGS
+⚠ Priya asked to make the price text bigger (M1), while Rahul approved the current price size and asked not to change it (M2). Left the price text size change out of the editor's to-do list; please check with the client to confirm whose direction to follow. [Fri 09:00, Fri 09:40]
+⚠ [rule] Change requested in or after the approval in M2. Confirm the approval still stands; the video isn't final until this is done. [Fri 09:40, Fri 09:42]
+
+REPLY TO CLIENT
+Noted! Hum logo ko top right pe shift kar denge. Ek cheez confirm karni thi—Priya ne price text bada karne kaha hai aur Rahul ne current size theek bataya hai. Please bata dijiye ki price text ko bada karna hai ya aise hi rehne dein?
+
+HOW EACH MESSAGE WAS READ
+M1 [Fri 09:00] Make the price text bigger because it is hard to read.
+M2 [Fri 09:40] The price text size is fine, do not change it.
+M3 [Fri 09:42] Also move the logo to the top right.
+
+CHECKS
+✓ every message read, all citations valid
