@@ -1,4 +1,6 @@
-from feedback import Change, Flag, Reading, Result, check, parse_thread
+import pytest
+
+from feedback import Change, Flag, Reading, Result, analyze, check, parse_thread, render, when
 
 SAMPLE = """\
 [Mon 10:02] Client: logo thoda bada karo
@@ -80,3 +82,22 @@ def test_flags_media():
     r = make([R(1), R(2)])
     check(r, ["[Mon 18:00] Client: <Media omitted>", "b"])
     assert any(f.ids == [1] for f in r.flags)
+
+
+def test_when():
+    assert when("[Mon 10:02] Client: hi") == "Mon 10:02"
+    assert when("14/12/26, 10:02 - Priya: hi") == "14/12/26, 10:02"
+
+
+def test_render_sections():
+    r = make([R(1), R(2)], changes=[Change(what="Logo bigger", sources=[1], note="no size")],
+             flags=[Flag(ids=[2], issue="check")])
+    out = render(["[Mon 10:02] C: a", "[Mon 10:03] C: b"], r, [])
+    heads = ["CHANGES FOR EDITOR", "FLAGS", "REPLY TO CLIENT", "HOW EACH MESSAGE WAS READ", "CHECKS"]
+    assert [out.index(h) for h in heads] == sorted(out.index(h) for h in heads)
+    assert "1. Logo bigger [Mon 10:02]" in out and "no size" in out
+
+
+def test_analyze_empty_exits():
+    with pytest.raises(SystemExit):
+        analyze("   \n")

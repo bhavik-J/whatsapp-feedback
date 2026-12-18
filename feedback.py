@@ -1,7 +1,43 @@
-"""Turn a client's WhatsApp feedback thread into editor changes, flags and a reply."""
-import re
+"""Turn a client's WhatsApp feedback thread into editor changes, flags and a reply.
 
+Usage: python feedback.py thread.txt    (or paste the chat in: pbpaste | python feedback.py)
+"""
+import os
+import re
+import sys
+from pathlib import Path
+
+from google import genai
+from google.genai import errors, types
 from pydantic import BaseModel
+
+MODEL = "gemini-4-hydrogen"
+
+SYSTEM_PROMPT = """\
+You help a video agency turn a client's WhatsApp feedback on a video (usually an Instagram reel) into work for the editor.
+
+Clients write in English, Hindi or a mix of both (Hinglish), in Roman or Devanagari script, casually and in fragments. They change their minds: a later message can cancel, narrow or contradict an earlier one, and the editor must act only on where the client ended up. Different people on the client's side may also disagree with each other.
+
+You get the thread as numbered messages (M1, M2, ...) in the order they were sent, each with its time and sender. Fill in:
+
+messages: one entry for every message, in order.
+- id: the message number.
+- english: what it means, in one plain English line.
+- approves: true if it approves the video or part of it ("approved", "looks good", "chalega"), even if the same message also asks for a change.
+- overrides: numbers of earlier messages this one cancels, reverses, narrows or contradicts, including when one person contradicts another. Empty if none.
+
+changes: the editor's final to-do list after applying every message in order.
+- what: one specific instruction that names the element (logo, caption, music, end card...). Copy the client's values (dates, numbers, names, colours) exactly; never invent a value they didn't give.
+- sources: the numbers of the messages it comes from.
+- note: what the editor must check or decide because the client was vague (how much bigger, which caption, which shade). Empty if nothing.
+Leave out anything withdrawn. List a repeated request once. If two people disagree and nobody settled it, leave that change out and flag it.
+
+flags: for the account manager, only in these cases: a message that contradicts or changes something said or approved earlier; people on the client's side who disagree; a change that arrives with or after an approval. Say what conflicts, what you assumed and what to check, and cite the message numbers in ids. Vagueness goes in notes, not flags.
+
+reply: a short, warm WhatsApp reply to the client, from the agency, written the way the client writes: Hinglish if they wrote Hinglish, English if English, Hindi if Hindi. Confirm the final changes in plain words. If they withdrew something, say it stays as is. Ask a question only if the editor can't start without the answer, for example when two people disagree. Don't promise a delivery time.
+
+When unsure, say so in a note or flag instead of guessing.
+"""
 
 # A new message starts with "[Mon 10:02]" (pasted / iOS export) or "14/12/26, 10:02 -" (Android export).
 NEW_MESSAGE = re.compile(r"^(\[|\d{1,2}/\d{1,2}/\d{2,4},)")
@@ -103,3 +139,86 @@ def check(result: Result, msgs: list[str]) -> list[str]:
             result.flags.append(Flag(ids=[i], issue=(
                 f"[rule] M{i} is a voice note, image or deleted message the tool can't read. Check it by hand.")))
     return warnings
+
+
+class QuotaExceeded(SystemExit):
+    """Gemini answered 429: the free tier's per-minute or per-day cap is used up."""
+
+
+def load_env(path: Path = Path(__file__).with_name(".env")) -> None:
+    # shortcut: reads plain KEY=value lines only; switch to python-dotenv if quoting or export lines are needed
+    if path.exists():
+        for line in path.read_text().splitlines():
+            key, sep, value = line.partition("=")
+            if sep and not key.startswith("#"):
+                os.environ.setdefault(key.strip(), value.strip())
+
+
+def ask_model(msgs: list[str]) -> Result:
+    load_env()
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise SystemExit("Set GEMINI_API_KEY in .env (see README).")
+    thread = "\n".join(f"M{i}: {m}" for i, m in enumerate(msgs, 1))
+    try:
+        response = genai.Client(api_key=key).models.generate_content(
+            model=MODEL,
+            contents=thread,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                response_mime_type="application/json",
+                response_schema=Result,  # Gemini must return JSON in exactly this shape
+            ),
+        )
+    except errors.APIError as e:
+        if e.code == 429:
+            raise QuotaExceeded("Gemini free-tier limit reached (429). The daily quota resets at "
+                                "midnight Pacific; or use a paid key.") from e
+        raise
+    if response.parsed is None:  # blocked, cut off, or JSON that doesn't fit the shape
+        reason = response.candidates[0].finish_reason if response.candidates else response.prompt_feedback
+        raise SystemExit(f"Gemini returned no usable answer (reason: {reason}).")
+    return response.parsed
+
+
+def analyze(text: str) -> tuple[list[str], Result, list[str]]:
+    msgs = parse_thread(text)
+    if not msgs:
+        raise SystemExit("No messages found: pass a thread file or pipe the text in.")
+    result = ask_model(msgs)
+    return msgs, result, check(result, msgs)
+
+
+def when(msg: str) -> str:
+    """The timestamp a message starts with, for printing next to what came from it."""
+    bracket = re.match(r"\[([^\]]*)\]", msg)
+    if bracket:
+        return bracket.group(1)
+    if " - " in msg:
+        return msg.split(" - ", 1)[0]
+    return msg[:16]
+
+
+def render(msgs: list[str], result: Result, warnings: list[str]) -> str:
+    def whens(ids):
+        return ", ".join(when(msgs[i - 1]) for i in ids if 1 <= i <= len(msgs))
+
+    out = ["CHANGES FOR EDITOR"]
+    for k, c in enumerate(result.changes, 1):
+        out.append(f"{k}. {c.what} [{whens(c.sources)}]")
+        if c.note:
+            out.append(f"   ↳ {c.note}")
+    out += ["", "FLAGS"] + [f"⚠ {f.issue} [{whens(f.ids)}]" for f in result.flags]
+    out += ["", "REPLY TO CLIENT", result.reply]
+    out += ["", "HOW EACH MESSAGE WAS READ"] + [f"M{r.id} [{whens([r.id])}] {r.english}" for r in result.messages]
+    out += ["", "CHECKS"] + (warnings or ["✓ every message read, all citations valid"])
+    return "\n".join(out)
+
+
+def main() -> None:
+    text = Path(sys.argv[1]).read_text(encoding="utf-8") if len(sys.argv) > 1 else sys.stdin.read()
+    print(render(*analyze(text)))
+
+
+if __name__ == "__main__":
+    main()
