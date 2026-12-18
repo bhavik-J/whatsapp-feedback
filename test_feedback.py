@@ -101,3 +101,11 @@ def test_render_sections():
 def test_analyze_empty_exits():
     with pytest.raises(SystemExit):
         analyze("   \n")
+
+
+def test_score_reports_missing_flag():
+    from eval import score
+
+    r = make([R(1), R(2)], changes=[Change(what="Logo bigger", sources=[1], note="")])
+    fails = score(r, {"changes": (1, 1), "mention": ["logo"], "flags": [{1, 2}]})
+    assert len(fails) == 1 and "flag" in fails[0]
