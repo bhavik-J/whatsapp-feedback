@@ -160,8 +160,9 @@ def ask_model(msgs: list[str]) -> Result:
     if not key:
         raise SystemExit("Set GEMINI_API_KEY in .env (see README).")
     thread = "\n".join(f"M{i}: {m}" for i, m in enumerate(msgs, 1))
+    client = genai.Client(api_key=key)  # keep a reference: a discarded Client closes its connection mid-call
     try:
-        response = genai.Client(api_key=key).models.generate_content(
+        response = client.models.generate_content(
             model=MODEL,
             contents=thread,
             config=types.GenerateContentConfig(

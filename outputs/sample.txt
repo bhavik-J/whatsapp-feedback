@@ -1,0 +1,24 @@
+CHANGES FOR EDITOR
+1. Make the logo bigger [Mon 10:02]
+   ↳ Client only said 'thoda bada' (a bit bigger) without specifying an exact size; decide an appropriate slight increase.
+2. Update the offer date in the caption from 12th to 15th [Mon 14:31]
+   ↳ Check whether 'caption' refers to on-screen text/subtitles or the post caption.
+3. Change the end card colour to brand green [Tue 09:10]
+   ↳ Check brand guidelines or existing brand assets for the exact 'brand green' shade.
+
+FLAGS
+⚠ Client initially said the music was too loud in M2 and reversed it in M3 to keep the music as is. Assumed no audio adjustment is needed; confirm no music edit is included. [Mon 10:03, Mon 14:30]
+⚠ M5 adds a new change (end card colour to brand green) alongside an approval and says 'just change', without mentioning earlier requests in M1 and M4. Assumed M1 and M4 still apply alongside M5; check with the client to confirm they still want the logo and date changes. [Mon 10:02, Mon 14:31, Tue 09:10]
+
+REPLY TO CLIENT
+Hi! Thanks for the approval and feedback. Hum yeh final changes kar rahe hain: logo ko thoda bada kar denge, caption mein offer date 12th se 15th update kar denge, aur end card ka colour brand green kar denge. Music pehle jaisa hi rahega.
+
+HOW EACH MESSAGE WAS READ
+M1 [Mon 10:02] Make the logo a bit bigger.
+M2 [Mon 10:03] The music is too loud.
+M3 [Mon 14:30] Actually, the music is fine; keep it as is.
+M4 [Mon 14:31] The offer date in the caption is wrong; it should be 15th instead of 12th.
+M5 [Tue 09:10] Approved; just change the end card colour to brand green.
+
+CHECKS
+✓ every message read, all citations valid
