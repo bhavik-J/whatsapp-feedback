@@ -40,8 +40,8 @@ Got it, thank you! Hum yeh changes kar rahe hain: logo thoda bada karenge, capti
 jaisa abhi hai.
 ```
 
-The second flag is a catch the design didn't plan for: "approved. *just* change the end card" could
-mean the client dropped the logo and date requests. The tool keeps them and asks.
+The second flag was expected (a change arriving with an approval), but not its reasoning: "approved.
+*just* change the end card" could mean the client dropped the logo and date requests. The tool keeps them and asks.
 
 ## Run it
 
@@ -103,7 +103,7 @@ The full prompt is `SYSTEM_PROMPT` in [`feedback.py`](feedback.py). The choices 
 6. **No examples in the prompt.** The sample thread is in the eval; putting it, or lookalikes, in the
    prompt would turn the eval into a copying test.
 7. **Structured output.** `response_schema` makes Gemini return JSON in exactly the shape of `Result`, so
-   parsing never fails and no field goes missing.
+   the answer almost always parses; when it doesn't, the script stops and says why.
 8. **One call, not a pipeline.** Threads here run 5-50 messages. A two-step version (read, resolve in
    code, then write) doubles the calls and the code without a measured gain at this size.
 
@@ -119,7 +119,7 @@ work nobody has seen (voice notes, images); and the reply uses Hinglish if *any*
 |---|---|---|
 | Automated checks ([`eval.py`](eval.py)) | 8/8 pass | 8/8 pass |
 | Same checks, tightened after reading v1 | 5/8 | 8/8 |
-| Failures found by reading every output | 4 | 0 found |
+| Failures found by reading every output | 4 | 1 carried over (see below) |
 
 **The first result was the most useful one: 8/8 passed and the output was still wrong.** Keyword checks
 only catch what you thought to check. Reading all eight outputs by hand found four failures:
@@ -136,8 +136,8 @@ only catch what you thought to check. Reading all eight outputs by hand found fo
    to the voice note, check the remaining changes and update you").
 3. **The reply language flipped between runs.** The sample, run three times on the v1 prompt, got the
    same changes and flags every time, but one reply came back in English and two in Hinglish
-   ([`variation.txt`](outputs/variation.txt), [`sample-1`](outputs/sample-1.txt) vs
-   [`sample-2`](outputs/sample-2.txt)). The thread mixes English and Hinglish messages, and the prompt
+   ([`sample-1`](outputs/sample-1.txt) in English vs [`sample`](outputs/sample.txt) and
+   [`sample-2`](outputs/sample-2.txt) in Hinglish). The thread mixes English and Hinglish messages, and the prompt
    didn't say which wins.
 4. **"Overall theek hai, but it's not popping"** was read as an approval too ([`vague-1`](outputs/vague-1.txt)).
 
@@ -156,8 +156,9 @@ written by the same author are a smoke test, not a measurement.
   start (*"Changes par kaam shuru kar rahe hain!"*, "starting work on the changes") instead of asking for
   a reference reel ([`vague-2`](outputs/vague-2.txt)). The prompt allows this ("ask only if the editor
   can't start"), but an agency would probably rather ask.
-- **Unseen media becomes a vague change.** v1 listed "Apply the changes requested in the omitted voice
-  note" as a change for the editor: not actionable, and it inflates the list.
+- **Unseen media becomes a vague change.** Both v1 and v2 list "apply the changes in the omitted voice
+  note" as a change for the editor ([`voice_note-2`](outputs/voice_note-2.txt)): not actionable, and it
+  inflates the list. It belongs in flags only.
 
 Blind spots that no test here covers:
 
@@ -177,6 +178,8 @@ Blind spots that no test here covers:
   calls to measure that properly.
 - **The test threads were written by the same person who wrote the prompt.** They only catch the
   failures someone thought to look for. Real client threads will find others.
+- **Parsing edge cases.** A continuation line starting with "[" starts a new message, and dotted dates
+  (`14.12.26`) aren't recognised. A 503 from Gemini (common on the free tier) stops the run.
 - **The checks are keyword-based.** They can't judge tone or whether the reply sounds right; that was read by hand.
 
 ## With another week

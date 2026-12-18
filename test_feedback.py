@@ -35,6 +35,17 @@ def test_parse_formats():
                                   "[14/12/26, 10:05:01 AM] Rahul: music low"]
 
 
+def test_parse_ios_media_line():  # iOS marks attachment lines with an invisible U+200E
+    text = "[14/12/26, 10:02:00 AM] Priya: logo bada karo\n\u200e[14/12/26, 10:03:00 AM] Priya: \u200eaudio omitted"
+    assert len(parse_thread(text)) == 2
+
+
+def test_flags_android_attachment():
+    r = make([R(1)])
+    check(r, ["14/12/26, 10:03 - Priya: PTT-20261214-WA0002.opus (file attached)"])
+    assert any(f.ids == [1] for f in r.flags)
+
+
 def test_parse_empty():
     assert parse_thread("  \n\n") == []
 

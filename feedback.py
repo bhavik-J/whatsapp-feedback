@@ -41,7 +41,7 @@ When unsure, say so in a note or flag instead of guessing.
 
 # A new message starts with "[Mon 10:02]" (pasted / iOS export) or "14/12/26, 10:02 -" (Android export).
 NEW_MESSAGE = re.compile(r"^(\[|\d{1,2}/\d{1,2}/\d{2,4},)")
-MEDIA = re.compile(r"omitted|<attached:|message was deleted", re.I)
+MEDIA = re.compile(r"omitted|<attached:|file attached|deleted this message|message was deleted", re.I)
 
 
 class Reading(BaseModel):  # how the model read one message
@@ -72,7 +72,7 @@ class Result(BaseModel):
 def parse_thread(text: str) -> list[str]:
     msgs = []
     for line in text.splitlines():
-        line = line.strip()
+        line = line.strip().lstrip("\u200e")  # iOS puts an invisible left-to-right mark before attachment lines
         if not line:
             continue
         if NEW_MESSAGE.match(line) or not msgs:
