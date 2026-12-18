@@ -1,0 +1,17 @@
+CHANGES FOR EDITOR
+1. Lower the music only where the voiceover is speaking, and keep the outro song untouched. [Thu 12:30, Thu 12:31]
+   ↳ Decide how much to lower the music under the voiceover, and check if there is any voiceover during the outro since the outro song must not be changed.
+
+FLAGS
+⚠ M2 narrowed M1 from lowering the music overall to lowering it only during the voiceover, and M3 added that the outro song should not be touched. Assumed the music should only be ducked under the main voiceover and the outro song left completely unchanged; check whether any voiceover overlaps the outro. [Thu 10:00, Thu 12:30, Thu 12:31]
+
+REPLY TO CLIENT
+Got it! Hum music ko sirf voiceover wale parts mein low kar denge, aur outro song ko bilkul touch nahi karenge, woh waisa hi rahega.
+
+HOW EACH MESSAGE WAS READ
+M1 [Thu 10:00] The music is very loud, lower it.
+M2 [Thu 12:30] The music is fine overall, just lower it where the voiceover is speaking.
+M3 [Thu 12:31] The outro song is perfect, do not touch it.
+
+CHECKS
+✓ every message read, all citations valid

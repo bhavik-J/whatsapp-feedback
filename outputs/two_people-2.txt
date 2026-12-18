@@ -1,0 +1,16 @@
+CHANGES FOR EDITOR
+1. Move the logo to the top right. [Fri 09:42]
+
+FLAGS
+⚠ Priya requested making the price text bigger (M1), while Rahul said to keep the price size as is (M2). The disagreement was not resolved, so the price text change has been left out. Confirm with both whether to keep the current price size or enlarge it. [Fri 09:00, Fri 09:40]
+
+REPLY TO CLIENT
+Got it! Logo ko top right pe shift kar denge. Ek cheez confirm karni thi—Priya ne price text bada karne bola hai aur Rahul ne same rakhne bola hai, toh price text ka size change karna hai ya abhi jaisa hai waisa hi rehne dein?
+
+HOW EACH MESSAGE WAS READ
+M1 [Fri 09:00] Make the price text bigger as it is hard to read.
+M2 [Fri 09:40] The price text size is fine; do not change it.
+M3 [Fri 09:42] Also move the logo to the top right.
+
+CHECKS
+✓ every message read, all citations valid

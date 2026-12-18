@@ -1,0 +1,15 @@
+CHANGES FOR EDITOR
+1. Use the white logo instead of the black logo. [Tue 17:30]
+
+FLAGS
+⚠ Client approved the video in M1 and then requested a logo change in M2 (7.5 hours later). Assumed the edit should be made; check whether this counts as a post-approval revision and if the white logo asset is on file. [Tue 10:00, Tue 17:30]
+
+REPLY TO CLIENT
+Sure, noted! Hum black logo ki jagah white logo use kar lenge aur updated video share karenge.
+
+HOW EACH MESSAGE WAS READ
+M1 [Tue 10:00] Says the video looks great and approves it.
+M2 [Tue 17:30] Asks for one small change: use the white logo instead of the black logo.
+
+CHECKS
+✓ every message read, all citations valid

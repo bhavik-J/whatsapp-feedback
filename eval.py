@@ -18,11 +18,13 @@ PAUSE = 13  # shortcut: free tier allows ~5 requests/minute; set 0 on a paid key
 #   flags: each set of message numbers cited together by one flag   max_flags: no alarm fatigue
 #   reply: each word in the reply   notes: every change carries a note (vague feedback)
 CASES = {
+    # added after v1: reply "kar" (Hinglish client got an English reply in 1 of 3 runs), and
+    # max_flags on partial/two_people ("X is fine" was read as approval -> false [rule] flags)
     "sample.txt": dict(changes=(3, 3), mention=["logo", "15", "green"], absent=["music"],
-                       flags=[{2, 3}, {5}], max_flags=3),
+                       flags=[{2, 3}, {5}], max_flags=3, reply=["kar"]),
     "flip_flop.txt": dict(changes=(2, 2), mention=["link", "subtitle"], absent=["keep"], flags=[{2, 3}]),
-    "partial.txt": dict(changes=(1, 1), mention=["voice"], flags=[{1, 2}]),
-    "two_people.txt": dict(changes=(1, 2), mention=["right"], flags=[{1, 2}], reply=["price"]),
+    "partial.txt": dict(changes=(1, 1), mention=["voice"], flags=[{1, 2}], max_flags=1),
+    "two_people.txt": dict(changes=(1, 2), mention=["right"], flags=[{1, 2}], reply=["price"], max_flags=1),
     "vague.txt": dict(changes=(1, 3), notes=True, max_flags=1),
     "devanagari.txt": dict(changes=(2, 2), mention=["logo", "music"], max_flags=1),
     "voice_note.txt": dict(changes=(1, 2), mention=["price"], flags=[{1}]),

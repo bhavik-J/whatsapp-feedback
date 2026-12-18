@@ -1,0 +1,18 @@
+CHANGES FOR EDITOR
+1. Make the logo a little bigger. [Sun 10:00]
+   ↳ Check or decide how much bigger to make the logo since the client only said a little bigger.
+2. Change the background music to something upbeat. [Sun 10:02]
+   ↳ Select an upbeat track since the client did not specify a particular song.
+
+FLAGS
+
+REPLY TO CLIENT
+जी बिल्कुल! हम लोगो थोड़ा बड़ा कर देंगे और background music बदलकर कोई upbeat ट्रैक लगा देंगे। बाकी सब वैसा ही रखेंगे।
+
+HOW EACH MESSAGE WAS READ
+M1 [Sun 10:00] Make the logo a little bigger.
+M2 [Sun 10:02] Change the background music and put something upbeat.
+M3 [Sun 10:05] Everything else is fine.
+
+CHECKS
+✓ every message read, all citations valid

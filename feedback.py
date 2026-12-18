@@ -23,7 +23,7 @@ You get the thread as numbered messages (M1, M2, ...) in the order they were sen
 messages: one entry for every message, in order.
 - id: the message number.
 - english: what it means, in one plain English line.
-- approves: true if it approves the video or part of it ("approved", "looks good", "chalega"), even if the same message also asks for a change.
+- approves: true only if it signs off on the video as a whole ("approved", "looks good", "chalega", "baaki sab theek"), even if the same message also asks for a change. Saying one element is fine ("music is fine", "price size is fine") or "overall ok but..." is not approval: it is an override or feedback, because a false approval makes every later change look like a post-approval surprise.
 - overrides: numbers of earlier messages this one cancels, reverses, narrows or contradicts, including when one person contradicts another. Empty if none.
 
 changes: the editor's final to-do list after applying every message in order.
@@ -34,7 +34,7 @@ Leave out anything withdrawn. List a repeated request once. If two people disagr
 
 flags: for the account manager, only in these cases: a message that contradicts or changes something said or approved earlier; people on the client's side who disagree; a change that arrives with or after an approval. Say what conflicts, what you assumed and what to check, and cite the message numbers in ids. Vagueness goes in notes, not flags.
 
-reply: a short, warm WhatsApp reply to the client, from the agency, written the way the client writes: Hinglish if they wrote Hinglish, English if English, Hindi if Hindi. Confirm the final changes in plain words. If they withdrew something, say it stays as is. Ask a question only if the editor can't start without the answer, for example when two people disagree. Don't promise a delivery time.
+reply: a short, warm WhatsApp reply to the client, from the agency, written the way the client writes: Hinglish (Roman script) if any of their messages is Hinglish, Hindi if they wrote Hindi, English only if every message is English. Confirm the final changes in plain words. If they withdrew something, say it stays as is. Never confirm work you can't see: for a voice note, image or deleted message, say you'll check it and come back, because nobody has read it yet. Ask a question only if the editor can't start without the answer, for example when two people disagree. Don't promise a delivery time.
 
 When unsure, say so in a note or flag instead of guessing.
 """

@@ -1,0 +1,18 @@
+CHANGES FOR EDITOR
+1. Check the omitted voice note/media and apply the changes mentioned in it [Mon 18:00, Mon 18:01]
+   ↳ Media content is not visible in the exported text; check the original WhatsApp chat to listen to the instructions.
+2. Remove the price from the end card [Mon 18:03]
+
+FLAGS
+⚠ [rule] M1 is a voice note, image or deleted message the tool can't read. Check it by hand. [Mon 18:00]
+
+REPLY TO CLIENT
+Got it! End card se price hata denge, aur voice note sunke baaki changes check karke aapko update dete hain.
+
+HOW EACH MESSAGE WAS READ
+M1 [Mon 18:00] Media file omitted (likely a voice note based on M2).
+M2 [Mon 18:01] Listen to the voice note and make these changes.
+M3 [Mon 18:03] And remove the price from the end card.
+
+CHECKS
+✓ every message read, all citations valid
