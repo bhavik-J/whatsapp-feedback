@@ -59,6 +59,40 @@ It uses Gemini (`gemini-4-hydrogen`, set in one constant in `feedback.py`) on th
 consequences: about 20 requests a day per model, and Google may use free-tier content to improve its
 products. **Real client chats should go through a paid key.**
 
+## Straight from WhatsApp (optional bot)
+
+[`bot.py`](bot.py) connects the same pipeline to the WhatsApp Business Platform (Cloud API):
+
+1. A client messages the business number. Meta delivers each message to the bot's webhook
+   (the bot checks Meta's `X-Hub-Signature-256` signature and rejects anything unsigned).
+2. Once the client has been quiet for 10 minutes, the bot runs the **whole thread so far**
+   through `analyze()`, so new feedback is checked against everything said earlier.
+3. The account manager gets the change list, flags and draft reply on WhatsApp.
+4. The manager replies **`send`** to forward the draft to the client. Nothing reaches a client without that.
+
+Voice notes and images arrive as `<Media omitted>` lines, so the existing rule flags them for a person.
+
+**Setup** (Meta's free test number works; a real business number swaps in through the same settings):
+
+1. In Meta for Developers, create an app with the WhatsApp product. Under *API Setup*, note the
+   **Phone number ID**, generate an **access token**, and add your own phone as a recipient.
+2. Add these to `.env`:
+   ```
+   WHATSAPP_TOKEN=...          # from API Setup (temporary tokens expire within hours; use a system-user token for real use)
+   WHATSAPP_PHONE_ID=...       # Phone number ID, not the phone number
+   WHATSAPP_APP_SECRET=...     # App settings > Basic > App secret
+   WHATSAPP_VERIFY_TOKEN=...   # any string you make up; type the same one into Meta's webhook form
+   MANAGER_NUMBER=91XXXXXXXXXX # the account manager's WhatsApp number, digits only with country code
+   ```
+3. Run `python bot.py`, and in another terminal `ngrok http 8000`.
+4. In the app's *WhatsApp > Configuration*, set the callback URL to `https://<ngrok-address>/webhook`,
+   enter the verify token, and subscribe to the **messages** field.
+
+**Limits:** one-to-one chats only (group support needs an Official Business Account); free-form replies
+only within 24 hours of the client's last message; threads live in memory, so a restart forgets
+them; only the latest draft waits for `send`; and every thread goes to Gemini, so real client
+chats need a paid key.
+
 ## How it works
 
 ```
